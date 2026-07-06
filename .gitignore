@@ -1,0 +1,20 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.Python
+*.egg-info/
+dist/
+build/
+
+# Lazyweb 로컬 (시안은 lazyweb.com hosted URL — docs/13·Issue 본문 참고)
+.lazyweb/
+
+# Cursor machine-local (lazyweb install 시 재생성)
+.cursor/skills/
+.cursor/rules/lazyweb-router.mdc
+
+# OS / IDE
+.DS_Store
+.idea/
+*.swp

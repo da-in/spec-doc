@@ -1,0 +1,53 @@
+---
+description: specbook GitHub Issue 제목·라벨·본문·구현·Close 컨벤션
+alwaysApply: true
+---
+
+# GitHub Issue 컨벤션 (specbook)
+
+Step 15 이후 **진행·상태·본문·완료 여부는 모두 GitHub Issues**가 기준이다. 레포의 `docs/10~14`·`docs/13`은 기획·디자인 참고 문서이며, Issue와 충돌 시 **GitHub Issue 본문**을 따른다.
+
+## 제목·라벨
+
+- **제목:** `[F-xx] 기능명` — F-xx ID 필수, 한글 기능명
+- **라벨:** `1순위` | `2순위` | `3순위` | `4순위` — `docs/14_priority_matrix.md`와 1:1
+- **규칙:** 기능 1개 = Issue 1개. F-xx ID 변경·합치기 금지
+
+## 본문 섹션 순서 (권장)
+
+GitHub Issue 본문을 작성·수정할 때 아래 순서를 권장한다.
+
+1. **메타** — 페이지/영역, 우선순위, Step 12 여정 단계
+2. **배경** — 1~2문장 (Pain/Wow·여정 연결)
+3. **참고 문서** — `docs/10`~`14`; UI는 `docs/13` + Lazyweb URL
+4. **디자인·컴포넌트** — 뷰어 UI 해당 시만
+5. **의존성** — 선행 / 후속 F-xx
+6. **인수 조건 (AC)** — 계층형 (아래)
+7. **완료 조건** — 측정 가능한 한 줄
+8. **4순위·mock** — 해당 시 「준비중입니다」 UX
+9. **체크리스트** — UI / CLI·빌드 / Step 12 데모
+
+## AC 계층 (tiered)
+
+| 우선순위 | AC 형식 |
+|----------|---------|
+| **1~2순위** | Given/When/Then 2~4개 + 엣지케이스 1개 |
+| **3순위** | bullet AC 1~2개 |
+| **4순위** | mock 동작 + 「준비중입니다」 copy |
+
+## 구현·Close
+
+- **development-agent:** `gh issue view <번호>` 본문 + `docs/11~14`·`docs/13`(UI) 범위만 구현
+- **범위 밖** 리팩터·기능 추가 금지
+- **4순위·mock:** 버튼 무반응 금지 → 「준비중입니다」 (`docs/14` Tip)
+- **완료 후:** PR 머지 → `gh issue comment` → 체크리스트 반영 → `gh issue close`
+
+## Issue 생성·수정
+
+- **본문·AC 수정:** GitHub 웹 또는 `gh issue edit <번호> --body-file …`
+- **최초 일괄 등록:** `./scripts/create_issues.sh` — `docs/14` 기준 최소 본문으로 생성, 기존 `[F-xx]` 있으면 skip. 생성 후 GitHub에서 AC·의존성 보강
+- **레포에 Issue 본문 사본을 두지 않는다** — 중복 SSOT 방지
+
+## 뷰어 구현 순서 (참고)
+
+`F-09` → `F-10`, `F-11` → `F-12`, `F-13` → `F-14`, `F-15`, `F-21` · `F-16`(`F-09` 선행) · `F-29`(`F-14` 선행)

@@ -67,6 +67,7 @@ docs/11_page_routing_split.md만 읽고 docs/14_priority_matrix.md를 채워줘.
 - **F-15** 기능·페이지 링크 복사
 - **F-21** 프로덕션·스테이징 딥링크
 - **F-22** 마지막 스캔 시점 표시
+- **F-29** 기능·페이지별 화면 스크린샷 표시 (Split Preview UI 슬롯)
 
 ### 뷰어 외 — 역산·CLI·CI
 
@@ -74,7 +75,7 @@ docs/11_page_routing_split.md만 읽고 docs/14_priority_matrix.md를 채워줘.
 
 ### 백로그
 
-- **F-17** ~ **F-20**, **F-23**, **F-24**, **F-26** ~ **F-29**
+- **F-17** ~ **F-20**, **F-23**, **F-24**, **F-26**
 
 ---
 
@@ -113,6 +114,8 @@ docs/11_page_routing_split.md만 읽고 docs/14_priority_matrix.md를 채워줘.
 > 여유 있으면
 
 - [ ] **F-28** (3분 시연 스크립트 문서) — 시연 자료
+- [ ] **F-29** (화면 스크린샷 표시 — **UI 슬롯**) — 기능 상세  
+  > Step 13 **Split Preview Panel**: empty state · 정적 이미지 1장 · Copy image link. 자동 캡처 파이프라인은 스펙 아웃.
 
 ## 4순위 (낮은 임팩트 / 긴 시간)
 
@@ -125,4 +128,3 @@ docs/11_page_routing_split.md만 읽고 docs/14_priority_matrix.md를 채워줘.
 - [ ] **F-23** (원클릭 실화면 열기) — 기능 상세
 - [ ] **F-24** (CI 자동 재생성) — CI·배포
 - [ ] **F-26** (유사·관련 기능 검색) — 기능 탐색
-- [ ] **F-29** (화면 스크린샷 표시) — 기능 상세

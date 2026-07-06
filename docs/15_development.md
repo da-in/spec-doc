@@ -1,11 +1,32 @@
 # Step 15. 개발 진행
 
 > 목적: Step 14까지 정리한 내용을 **GitHub Issue**로 옮기고, 팀원이 **Issue 하나씩** 구현한다.  
-> **이후 진행·상태·완료 여부는 모두 GitHub Issues를 기준**으로 한다.
+> **이후 진행·상태·본문·완료 여부는 모두 GitHub Issues를 기준**으로 한다.
 
 ---
 
-## 1. Agent로 Issue 일괄 등록
+## 1. Issue 컨벤션
+
+> Issue **제목·라벨·본문 형식**은 [`.cursor/rules/github-issues.mdc`](../.cursor/rules/github-issues.mdc)를 따른다.  
+> **본문·AC·체크리스트·진행 상태의 SSOT는 GitHub Issue**이다. 기획·디자인 참고는 `docs/10~14`·`docs/13`.
+
+```bash
+gh issue list --label "1순위"
+gh issue view 9          # 본문·AC 확인
+gh issue edit 9 --body-file /tmp/issue-body.md   # 본문 수정
+```
+
+**최초 Issue가 없을 때만** (이미 #1~#29 있으면 skip):
+
+```bash
+./scripts/create_issues.sh
+```
+
+생성 직후 GitHub에서 AC·의존성·디자인 링크를 보강한다.
+
+---
+
+## 2. Agent로 Issue 일괄 등록
 
 > `docs/14`의 **모든 기능(F-xx)** 마다 Issue 1개. 우선순위는 **GitHub 라벨**로 붙인다.
 
@@ -35,9 +56,9 @@ gh issue list --label "1순위"
 
 ---
 
-## 2. 팀원별 구현 흐름
+## 3. 팀원별 구현 흐름
 
-> Issue가 준비되면, **각 팀원이 Open Issue 하나**를 맡아 구현한다.
+> Issue가 준비되면, **각 팀원이 Open Issue 하나**를 맡아 구현한다. UI 레이아웃은 `docs/13_sketch_and_decision.md` 최종 스케치·Lazyweb 링크를 따른다.
 
 > **Guide:**  
 > 1. `gh issue list --label "1순위"`로 **1순위 Open Issue**부터 본다.  
@@ -53,13 +74,13 @@ gh issue edit 12 --add-assignee @me
 
 ---
 
-## 3. Agent로 Issue 구현·상태 갱신
+## 4. Agent로 Issue 구현·상태 갱신
 
 **프롬프트 예시**
 
 ```
 GitHub Issue #12를 읽고 구현해줘.
-docs/11~14과 Issue 본문의 완료 조건만 참고해. 이 Issue(F-xx) 범위만 구현해.
+gh issue view 12 본문 · docs/11~14 · docs/13(뷰어 UI)만 참고. F-12 범위만 구현.
 
 완료 후:
 - 변경 요약

@@ -1,9 +1,29 @@
 #!/usr/bin/env bash
-# One-time: create GitHub Issues from docs/14 (Step 15)
+# Bootstrap: create GitHub Issues from docs/14 (skip if [F-xx] already exists).
+# Issue 본문·AC·진행 상태의 SSOT는 GitHub — 생성 후 gh issue edit / 웹에서 보강한다.
 set -euo pipefail
+
+ensure_labels() {
+  gh label create "1순위" --color "B60205" --description "즉시 구현" 2>/dev/null || true
+  gh label create "2순위" --color "D93F0B" --description "핵심 확장" 2>/dev/null || true
+  gh label create "3순위" --color "FBCA04" --description "여유 있으면" 2>/dev/null || true
+  gh label create "4순위" --color "C5DEF5" --description "스펙 아웃·mock" 2>/dev/null || true
+}
+
+find_issue_number() {
+  local id="$1"
+  gh issue list --limit 100 --state all --json number,title \
+    --jq ".[] | select(.title | test(\"^\\\\[F-${id}\\\\]\")) | .number" | head -1
+}
 
 create_issue() {
   local id="$1" priority="$2" name="$3" page="$4" done="$5"
+  local existing
+  existing="$(find_issue_number "$id")"
+  if [[ -n "$existing" ]]; then
+    echo "SKIP F-${id}: already #${existing}"
+    return 0
+  fi
   gh issue create \
     --title "[F-${id}] ${name}" \
     --label "${priority}" \
@@ -12,7 +32,7 @@ create_issue() {
 
 **페이지/영역:** ${page}
 **우선순위:** ${priority}
-**참고 문서:** \`docs/11_page_routing_split.md\`, \`docs/14_priority_matrix.md\`
+**참고 문서:** \`docs/11_page_routing_split.md\`, \`docs/14_priority_matrix.md\`, \`docs/13_sketch_and_decision.md\`(뷰어 UI)
 
 ## 완료 조건
 
@@ -25,7 +45,10 @@ ${done}
 - [ ] 데모·Step 12 여정에서 확인 가능
 EOF
 )"
+  echo "CREATED F-${id}: [F-${id}] ${name}"
 }
+
+ensure_labels
 
 create_issue "01" "1순위" "라우트·페이지 구조 스캔" "역산·빌드" "대상 웹앱 레포에서 라우트·페이지 구조를 스캔해 기능 단위 입력 데이터를 생성한다."
 create_issue "02" "2순위" "페이지 컴포넌트·API 호출부 정적 분석" "역산·빌드" "페이지 컴포넌트·API 호출부를 정적 분석해 스펙 메타데이터를 보강한다."
@@ -55,7 +78,8 @@ create_issue "25" "2순위" "정적 호스팅 URL 배포" "CI·배포" "정적 �
 create_issue "26" "4순위" "유사·관련 기능 검색" "기능 탐색" "신규 기획 전 유사·관련 기능 검색(스펙 아웃·mock 가능)."
 create_issue "27" "1순위" "샘플 Next.js 데모 앱" "시연 타깃" "specbook을 붙인 샘플 Next.js 앱으로 해커톤 시연이 가능하다."
 create_issue "28" "3순위" "3분 시연 스크립트 문서" "시연 자료" "설치→실행→목록 확인 3분 시연 스크립트 문서가 있다."
-create_issue "29" "4순위" "화면 스크린샷 표시" "기능 상세" "기능·페이지별 화면 스크린샷 표시(스펙 아웃·mock 가능)."
+create_issue "29" "3순위" "화면 스크린샷 표시 (UI 슬롯)" "기능 상세" "F-14 상세 카드 하단 Split Preview Panel: empty state, 정적 이미지, Copy image link. 자동 캡처 파이프라인 스펙 아웃."
 
-echo "Done. Issue count:"
+echo ""
+echo "Done."
 gh issue list --limit 50 --json number,title,labels --jq '.[] | "#\(.number) \(.title) \([.labels[].name]|join(","))"'
