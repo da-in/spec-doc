@@ -1,3 +1,8 @@
+# Node
+node_modules/
+packages/specbook/dist/
+.specbook/
+
 # Python
 .venv/
 __pycache__/
